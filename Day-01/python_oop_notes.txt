@@ -1,0 +1,107 @@
+================================================================================
+PYTHON OBJECT-ORIENTED PROGRAMMING (OOP) NOTES
+================================================================================
+
+1. CLASS AND OBJECT (The Blueprint and the House)
+--------------------------------------------------------------------------------
+- Class: A blueprint or template that defines attributes (data) and methods 
+  (actions). It takes up no memory on its own.
+- Object: A real, usable instance created from a class. Many objects can be 
+  built from a single class.
+
+Example:
+    class Car:  # Class (Blueprint)
+        def __init__(self, brand, color):
+            self.brand = brand  # Attribute
+            self.color = color
+
+        def drive(self):  # Method (Action)
+            print(f"The {self.color} {self.brand} is driving.")
+
+    # Objects (Actual cars built from the blueprint)
+    car1 = Car("Tata", "White")
+    car2 = Car("Hyundai", "Black")
+
+    car1.drive()  # Output: The White Tata is driving.
+
+
+2. ENCAPSULATION (Bundling and Protecting Data)
+--------------------------------------------------------------------------------
+- Definition: Wrapping data (variables) and methods that operate on that data 
+  into a single unit (a class), while restricting direct access to sensitive 
+  parts.
+- In Python: Single underscore (_) marks protected attributes; double 
+  underscore (__) marks private attributes to prevent accidental external 
+  modification.
+
+Example:
+    class BankAccount:
+        def __init__(self, balance):
+            self.__balance = balance  # Private attribute
+
+        def deposit(self, amount):
+            if amount > 0:
+                self.__balance += amount
+
+        def get_balance(self):
+            return self.__balance
+
+    acc = BankAccount(1000)
+    acc.deposit(500)
+    print(acc.get_balance())  # Output: 1500
+    # print(acc.__balance)    # Raises AttributeError
+
+
+3. ABSTRACTION (Hiding Complexity)
+--------------------------------------------------------------------------------
+- Definition: Hiding complex internal implementation details and exposing only 
+  the essential features to the user.
+- In Python: Implemented using the 'abc' (Abstract Base Class) module and the 
+  @abstractmethod decorator to enforce required methods in child classes.
+
+Example:
+    from abc import ABC, abstractmethod
+
+    class Payment(ABC):  # Abstract Class
+        @abstractmethod
+        def pay(self, amount):
+            pass  # Enforces rule without exposing implementation
+
+    class UPIPayment(Payment):
+        def pay(self, amount):
+            print(f"Paid Rs. {amount} via UPI.")
+
+    payment = UPIPayment()
+    payment.pay(250)  # Output: Paid Rs. 250 via UPI.
+
+
+4. POLYMORPHISM (One Name, Many Forms)
+--------------------------------------------------------------------------------
+- Definition: Allows different classes to share the same method name, where 
+  each class executes its own specific version of that action.
+
+Example:
+    class Dog:
+        def speak(self):
+            return "Woof!"
+
+    class Cat:
+        def speak(self):
+            return "Meow!"
+
+    for animal in [Dog(), Cat()]:
+        print(animal.speak())
+    # Output:
+    # Woof!
+    # Meow!
+
+
+================================================================================
+QUICK SUMMARY
+================================================================================
+* Class         : Template defining attributes and methods (Architect's blueprint)
+* Object        : Actual instance created from a class (Physical house)
+* Encapsulation : Bundling data & restricting direct access (Medicine capsule)
+* Abstraction   : Hiding complex logic, showing essentials (TV remote buttons)
+* Polymorphism  : Same method name acting differently per object (Start button)
+================================================================================
