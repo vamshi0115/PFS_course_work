@@ -1,0 +1,261 @@
+================================================================
+
+DAY 02: PYTHON BASICS
+
+================================================================
+
+
+
+1. TOKENS
+
+----------------------------------------------------------------
+
+The smallest building blocks of Python code.
+
+- Keywords: Special reserved words (if, for, def)
+
+- Identifiers: Names you give variables/functions (age, total)
+
+- Literals: Fixed values (10, "Hi", True)
+
+- Operators: Action symbols (+, -, ==)
+
+- Punctuators: Structure symbols ( (), [], :, , )
+
+
+
+Example: `x = 10 + 5` -> Tokens are: x, =, 10, +, 5
+
+
+
+
+
+2. KEYWORDS
+
+----------------------------------------------------------------
+
+Reserved words with a fixed meaning in Python.
+
+- You CANNOT use them as variable names.
+
+- Case-sensitive (`if` is valid, `If` is not).
+
+- Common ones: if, else, for, while, def, return, True, False, None
+
+
+
+
+
+3. STATEMENTS
+
+----------------------------------------------------------------
+
+A complete line of instruction that Python executes.
+
+- Simple (1 line): `x = 5` or `print("Hello")`
+
+- Compound (multi-line with indent): `if x > 0:` followed by code
+
+
+
+
+
+4. COMMENTS
+
+----------------------------------------------------------------
+
+Notes for humans. Python completely ignores them.
+
+- Single-line: Starts with `#`
+
+  Example: `# This adds two numbers`
+
+- Multi-line: Wrapped in triple quotes `''' ... '''` or `""" ... """`
+
+
+
+
+
+5. OPERATORS
+
+----------------------------------------------------------------
+
+Symbols used to do math, compare, or check logic.
+
+- Arithmetic: +, -, *, /, // (floor div), % (remainder), ** (power)
+
+- Assignment: =, +=, -=
+
+- Comparison: ==, !=, >, <, >=, <=  (gives True/False)
+
+- Logical: and, or, not
+
+- Membership: in, not in  (Example: 'a' in "apple" -> True)
+
+- Identity: is, is not
+
+
+
+
+
+6. DATA TYPES (ALL BUILT-IN TYPES)
+
+----------------------------------------------------------------
+
+Tells Python what kind of value a variable holds.
+
+Tip: Use `type(x)` to check any variable's data type.
+
+
+
+A. INTEGER (int)
+
+   - Whole numbers (positive, negative, or zero). No decimals.
+
+   - Behavior: Immutable, single value.
+
+   - Example:
+
+       age = 20
+
+       temp = -5
+
+
+
+B. FLOAT (float)
+
+   - Numbers with a decimal point.
+
+   - Behavior: Immutable, single value.
+
+   - Example:
+
+       price = 99.95
+
+       pi = 3.14
+
+
+
+C. BOOLEAN (bool)
+
+   - Only two possible values: `True` or `False` (must start with capital).
+
+   - Behavior: Immutable, used for conditions and comparisons.
+
+   - Example:
+
+       is_passed = True
+
+       print(5 > 10)  # False
+
+
+
+D. NONE TYPE (NoneType)
+
+   - Represents "no value" or "empty".
+
+   - Behavior: Immutable, always evaluates to False in conditions.
+
+   - Example:
+
+       result = None
+
+
+
+E. STRING (str)
+
+   - Text inside quotes `' '` or `" "`.
+
+   - Behavior: Ordered, Immutable, Indexable, Allows duplicates.
+
+   - Example:
+
+       name = "Python"
+
+       print(name[0])       # 'P'
+
+       print(name.upper())  # 'PYTHON'
+
+
+
+F. LIST (list)
+
+   - Collection of items inside square brackets `[ ]`.
+
+   - Behavior: Ordered, Mutable, Indexable, Allows duplicates.
+
+   - Example:
+
+       fruits = ["apple", "banana"]
+
+       fruits.append("mango")  # Adds mango
+
+       fruits[0] = "orange"    # Changes apple to orange
+
+
+
+G. TUPLE (tuple)
+
+   - Collection of items inside parentheses `( )`.
+
+   - Behavior: Ordered, Immutable, Indexable, Allows duplicates.
+
+   - Example:
+
+       colors = ("red", "blue")
+
+       print(colors[0])     # 'red'
+
+       # colors[0] = "pink" -> ERROR! Cannot change.
+
+
+
+H. DICTIONARY (dict)
+
+   - Stores data in `key: value` pairs inside curly braces `{ }`.
+
+   - Behavior: Ordered, Mutable, Accessed by key (not index), Unique keys.
+
+   - Example:
+
+       student = {"name": "Ali", "age": 20}
+
+       print(student["name"])  # 'Ali'
+
+       student["age"] = 21     # Updates age
+
+
+
+I. SET (set)
+
+   - Collection of unique items inside curly braces `{ }`.
+
+   - Behavior: Unordered, Mutable, NOT indexable, NO duplicates.
+
+   - Example:
+
+       nums = {1, 2, 2, 3}
+
+       print(nums)  # {1, 2, 3} (duplicate removed)
+
+
+
+
+
+QUICK SUMMARY (COLLECTIONS)
+
+----------------------------------------------------------------
+
+Type       | Brackets | Ordered? | Mutable? | Indexable? | Duplicates?
+
+-----------|----------|----------|----------|------------|------------
+
+String     | ' ' / " "| Yes      | No       | Yes        | Yes
+
+List       | [ ]      | Yes      | Yes      | Yes        | Yes
+
+Tuple      | ( )      | Yes      | No       | Yes        | Yes
+
+Dictionary | {k: v}   | Yes      | Yes      | By Key     | Keys: No
+
+Set        | { }      | No       | Yes      | No         | No
